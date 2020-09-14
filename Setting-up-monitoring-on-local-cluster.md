@@ -1,15 +1,9 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
-This page describes how to set up a monitoring site, [like this one](http://eth-netstats.herokuapp.com/), for your private network. It builds upon [this wiki article](https://github.com/ethereum/go-ethereum/wiki/Setting-up-private-network-or-local-cluster) and assumes you've created a local cluster using [this script (gethcluster.sh)](https://github.com/ethersphere/eth-utils).
+This page describes how to set up a monitoring site, [like this one](http://eth-netstats.herokuapp.com/), for your private network. It builds upon [this wiki article](https://github.com/ccm-chain/ccmchain/wiki/Setting-up-private-network-or-local-cluster) and assumes you've created a local cluster using [this script (gethcluster.sh)](https://github.com/ethersphere/eth-utils).
 
 The monitoring system consists of two components:
 
-1. **eth-netstats** - the monitoring site which lists the nodes.
-2. **eth-net-intelligence-api** - these are processes that communicate with the ethereum client using RPC and push the data to the monitoring site via websockets.
+1. **ccm-netstats** - the monitoring site which lists the nodes.
+2. **ccm-net-intelligence-api** - these are processes that communicate with the ccmchain client using RPC and push the data to the monitoring site via websockets.
 
 #Monitoring site
 Clone the repo and install dependencies:
@@ -46,8 +40,8 @@ Usage:
 
 - `number_of_clusters` is the number of nodes in the cluster.
 - `name_prefix` is a prefix for the node names as will appear in the listing.
-- `ws_server` is the eth-netstats server. Make sure you write the full URL, for example: http://localhost:3000.
-- `ws_secret` is the eth-netstats secret.
+- `ws_server` is the ccm-netstats server. Make sure you write the full URL, for example: http://localhost:3000.
+- `ws_secret` is the ccm-netstats secret.
 
 For example:
 

@@ -1,16 +1,10 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
-Specifications of all ethereum technologies, languages, protocols, etc.
+Specifications of all ccmchain technologies, languages, protocols, etc.
 
 ### Whitepapers and design rationale
 
-- [Ethereum Whitepaper](https://github.com/ethereum/wiki/wiki/White-Paper)
+- [Ccmchain Whitepaper](https://github.com/ethereum/wiki/wiki/White-Paper)
 - [Design Rationale](https://github.com/ethereum/wiki/wiki/Design-Rationale)
-- [Ethereum Yellow Paper](http://gavwood.com/Paper.pdf)
+- [Ccmchain Yellow Paper](http://gavwood.com/Paper.pdf)
 - [ÐΞVp2p Whitepaper](https://github.com/ethereum/wiki/wiki/libp2p-Whitepaper) (WiP)
 - [Ethash](https://github.com/ethereum/wiki/wiki/Ethash)
 

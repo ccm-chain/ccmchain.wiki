@@ -1,29 +1,23 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 THIS WIKI IS BEING EDITED AND REVIEWED NOW. PLEASE DO NOT RELY ON IT.
 
 # Account types and transactions
 
-There are two types of accounts in Ethereum state:
+There are two types of accounts in Ccmchain state:
 * Normal or externally controlled accounts and
 * contracts, i.e., sinppets of code, think a class.
 
 Both types of accounts have an ether balance.
 
-Transactions can be fired from from both types of accounts, though contracts only fire transactions in response to other transactions that they have received. Therefore, all action on ethereum block chain is set in motion by transactions fired from externally controlled accounts.
+Transactions can be fired from from both types of accounts, though contracts only fire transactions in response to other transactions that they have received. Therefore, all action on ccmchain block chain is set in motion by transactions fired from externally controlled accounts.
 
-The simplest transactions are ether transfer transactions. But before we go into that you should read up on [accounts](https://github.com/ethereum/go-ethereum/wiki/Managing-your-accounts) and perhaps on [mining](https://github.com/ethereum/go-ethereum/wiki/Mining).
+The simplest transactions are ether transfer transactions. But before we go into that you should read up on [accounts](https://github.com/ccm-chain/ccmchain/wiki/Managing-your-accounts) and perhaps on [mining](https://github.com/ccm-chain/ccmchain/wiki/Mining).
 
 ## Ether transfer
 
 Assuming the account you are using as sender has sufficient funds, sending ether couldn't be easier. Which is also why you should probably be careful with this! You have been warned.
 
 ```js
-eth.sendTransaction({from: '0x036a03fc47084741f83938296a1c8ef67f6e34fa', to: '0xa8ade7feab1ece71446bed25fa0cf6745c19c3d5', value: web3.toWei(1, "ether")})
+ccm.sendTransaction({from: '0x036a03fc47084741f83938296a1c8ef67f6e34fa', to: '0xa8ade7feab1ece71446bed25fa0cf6745c19c3d5', value: web3.toWei(1, "ether")})
 ```
 
 Note the unit conversion in the `value` field. Transaction values are expressed in weis, the most granular units of value. If you want to use some other unit (like `ether` in the example above), use the function `web3.toWei` for conversion.
@@ -34,10 +28,10 @@ Contracts can receive transfers just like externally controlled accounts, but th
 
 # contract のコンパイル
 
-blockchain 上で有効となる contract は Ethereum 特別仕様の バイナリの形式で、EVM byte コード と呼ばれます。
+blockchain 上で有効となる contract は Ccmchain 特別仕様の バイナリの形式で、EVM byte コード と呼ばれます。
 しかしながら、典型的には、contract は [solidity](https://github.com/ethereum/wiki/wiki/Solidity-Tutorial) のような高級言語で記述され、blockchain 上に upload するために、この byte コードへコンパイルされます。
 
-flontier リリースでは、geth は Christian R. と Lefteris K が手がけた、コマンドライン [solidity コンパイラ](https://github.com/ethereum/cpp-ethereum/tree/develop/solc) である `solc` をシステムコールで呼び出すことを通して、solidity コンパイルをサポートしています。
+flontier リリースでは、gccm は Christian R. と Lefteris K が手がけた、コマンドライン [solidity コンパイラ](https://github.com/ethereum/cpp-ethereum/tree/develop/solc) である `solc` をシステムコールで呼び出すことを通して、solidity コンパイルをサポートしています。
 以下もお試しください。
 * [Solidity realtime compiler](https://chriseth.github.io/cpp-ethereum/) (by Christian R) 
 * [Cosmo](http://meteor-dapp-cosmo.meteor.com) 
@@ -48,20 +42,20 @@ flontier リリースでは、geth は Christian R. と Lefteris K が手がけ�
 
 Note that other languages also exist, notably [serpent]() and [lll]().
 
-If you start up your `geth` node, you can check if this option is immediately available. This is what happens, if it is not:
+If you start up your `gccm` node, you can check if this option is immediately available. This is what happens, if it is not:
 
 ```js
-eth.getCompilers()
+ccm.getCompilers()
 ['' ]
-> eth.compile.solidity("")
+> ccm.compile.solidity("")
 error: eth_compileSolidity method not implemented
 Invalid JSON RPC response
 ```
 
-After you found a way to install `solc`, you make sure it's in the path, if [`eth.getCompilers()`](https://github.com/ethereum/wiki/wiki/JavaScript-API#web3ethgetcompilers) still does not find it (returns an empty array), you can set a custom path to the `sol` executable on the command line using th `solc` flag.
+After you found a way to install `solc`, you make sure it's in the path, if [`ccm.getCompilers()`](https://github.com/ethereum/wiki/wiki/JavaScript-API#web3ethgetcompilers) still does not find it (returns an empty array), you can set a custom path to the `sol` executable on the command line using th `solc` flag.
 
 ```
-geth --datadir ~/frontier/00 --solc /usr/local/bin/solc --natspec
+gccm --datadir ~/frontier/00 --solc /usr/local/bin/solc --natspec
 ```
 
 You can also set this option at runtime via the console:
@@ -88,7 +82,7 @@ For more information on contract language, go through [solidity tutorial](https:
 You are ready to compile solidity code in the `geth` JS console using [`eth.compile.solidity`](https://github.com/ethereum/wiki/wiki/JavaScript-API#web3ethcompilesolidity):
 
 ```js
-> contract = eth.compile.solidity(source)
+> contract = ccm.compile.solidity(source)
 {
   code: '605280600c6000396000f3006000357c010000000000000000000000000000000000000000000000000000000090048063c6888fa114602e57005b60376004356041565b8060005260206000f35b6000600782029050604d565b91905056',
   info: {
@@ -123,10 +117,10 @@ You are ready to compile solidity code in the `geth` JS console using [`eth.comp
 
 The compiler is also available via [RPC](https://github.com/ethereum/wiki/wiki/JSON-RPC) and therefore via [web3.js](https://github.com/ethereum/wiki/wiki/JavaScript-API#web3ethcompilesolidity) to any in-browser Ðapp connecting to `geth` via RPC.
 
-The following example shows how you interface `geth` via JSON-RPC to use the compiler.
+The following example shows how you interface `gccm` via JSON-RPC to use the compiler.
 
 ```
-./geth --datadir ~/eth/ --loglevel 6 --logtostderr=true --rpc --rpcport 8100 --rpccorsdomain '*' --mine console  2>> ~/eth/eth.log
+./gccm --datadir ~/node/ --loglevel 6 --logtostderr=true --rpc --rpcport 8100 --rpccorsdomain '*' --mine console  2>> ~/node/node.log
 curl -X POST --data '{"jsonrpc":"2.0","method":"eth_compileSolidity","params":["contract test { function multiply(uint a) returns(uint d) { return a * 7; } }"],"id":1}' http://127.0.0.1:8100
 ```
 
@@ -149,8 +143,8 @@ The compiled EVM code is sent off to the blockchain with a contract creation tra
 Now that you got both an unlocked account as well as some funds, you can create a contract on the blockchain by [sending a transaction](https://github.com/ethereum/wiki/wiki/JavaScript-API#web3ethsendtransaction) to the empty address with the evm code as data. Simple, eh?
 
 ```js
-primaryAddress = eth.accounts[0]
-contractAddress = eth.sendTransaction({from: primaryAddress, data: evmCode})
+primaryAddress = ccm.accounts[0]
+contractAddress = ccm.sendTransaction({from: primaryAddress, data: evmCode})
 ```
 
 All binary data is serialised in hexadecimal form. Hex strings always have a hex prefix `0x`.
@@ -160,7 +154,7 @@ Note that this step requires you to pay for execution. Your balance on the accou
 The asynchronous way of doing the same looks like this:
 
 ```js
-eth.sendTransaction({from: primaryAccount, data: evmCode}, function(err, address) {
+ccm.sendTransaction({from: primaryAccount, data: evmCode}, function(err, address) {
   if (!err)
     console.log(address); 
 });
@@ -172,27 +166,27 @@ So how did you pay for all this? Under the hood, the transaction specified a gas
 
 Gas limit is there to protect you from buggy code running until your funds are depleted. The product of `gasPrice` and `gas` represents the maximum amount of Wei that you are willing to pay for executing the transaction. What you specify as `gasPrice` is used by miners to rank transactions for inclusion in the blockchain. It is the price in Wei of one unit of gas, in which VM operations are priced.
 
-The gas expenditure incurred by running your contract will be bought by the ether you have in your account at a price you specified in the transaction with `gasPrice`. If you do not have the ether to cover all the gas requirements to complete running your code, the processing aborts and all intermediate state changes roll back to the pre-transaction snapshot. The gas used up to the point where execution stopped were used after all, so the ether balance of your account will be reduced. These parameters can be adjusted on the transaction object fields `gas` and `gasPrice`. The `value` field is used the same as in ether transfer transactions between normal accounts. In other words transferring funds is available between any two accounts, either normal (i.e. externally controlled) or contract. If your contract runs out of funds, you should see an insufficient funds error. Note that all funds on contract accounts will be irrecoverably lost, once we release [Homestead](https://github.com/ethereum/go-ethereum/wiki/Homestead) (see [the rules of the game](https://github.com/ethereum/go-ethereum/wiki/Frontier)).
+The gas expenditure incurred by running your contract will be bought by the ether you have in your account at a price you specified in the transaction with `gasPrice`. If you do not have the ether to cover all the gas requirements to complete running your code, the processing aborts and all intermediate state changes roll back to the pre-transaction snapshot. The gas used up to the point where execution stopped were used after all, so the ether balance of your account will be reduced. These parameters can be adjusted on the transaction object fields `gas` and `gasPrice`. The `value` field is used the same as in ether transfer transactions between normal accounts. In other words transferring funds is available between any two accounts, either normal (i.e. externally controlled) or contract. If your contract runs out of funds, you should see an insufficient funds error. Note that all funds on contract accounts will be irrecoverably lost, once we release [Homestead](https://github.com/ccm-chain/ccmchain/wiki/Homestead).
 
-For testing and playing with contracts you can use the test network or [set up a private node (or cluster)](https://github.com/ethereum/go-ethereum/wiki/Setting-up-private-networklock-or-local-cluster) potentially isolated from all the other nodes. If you then mine, you can make sure that your transaction will be included in the next block. You can see the pending transactions with:
+For testing and playing with contracts you can use the test network or [set up a private node (or cluster)](https://github.com/ccm-chain/ccmchain/wiki/Setting-up-private-networklock-or-local-cluster) potentially isolated from all the other nodes. If you then mine, you can make sure that your transaction will be included in the next block. You can see the pending transactions with:
 
 ```js
-eth.getBlock("pending", true).transactions
+ccm.getBlock("pending", true).transactions
 ```
 
 You can retrieve blocks by number (height) or by their hash:
 
 ```js
-genesis = eth.getBlock(0)
-eth.getBlock(genesis.hash).hash == genesis.hash
+genesis = ccm.getBlock(0)
+ccm.getBlock(genesis.hash).hash == genesis.hash
 true
 ```
 
-Use `eth.blockNumber` to get the current blockchain height and the "latest" magic parameter to access the current head (newest block).
+Use `ccm.blockNumber` to get the current blockchain height and the "latest" magic parameter to access the current head (newest block).
 
 ```js
-currentHeight = eth.blockNumber()
-eth.getBlock("latest").hash == eth.getBlock(eth.blockNumber).hash
+currentHeight = ccm.blockNumber()
+ccm.getBlock("latest").hash == ccm.getBlock(eth.blockNumber).hash
 true
 ```
 
@@ -222,9 +216,9 @@ Once you deployed that file to any url, you can use [`admin.contractInfo.registe
 ```js
 source = "contract test { function multiply(uint a) returns(uint d) { return a * 7; } }"
 // compile with solc
-contract = eth.compile.solidity(source)
+contract = ccm.compile.solidity(source)
 // send off the contract to the blockchain
-address = eth.sendTransaction({from: primaryAccount, data: contract.code})
+address = ccm.sendTransaction({from: primaryAccount, data: contract.code})
 // extracts info from contract, save the json serialisation in the given file, 
 // calculates the content hash and registers it with the code hash in `HashReg`
 // it uses address to send the transaction. 
@@ -236,10 +230,10 @@ admin.contractInfo.registerUrl(primaryAccount, hash, url)
 
 # Interacting with contracts
 
-[`eth.contract`](https://github.com/ethereum/wiki/wiki/JavaScript-API#web3ethcontract) can be used to define a contract _class_ that will comply with the contract interface as described in its [ABI definition](https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI).
+[`ccm.contract`](https://github.com/ethereum/wiki/wiki/JavaScript-API#web3ethcontract) can be used to define a contract _class_ that will comply with the contract interface as described in its [ABI definition](https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI).
 
 ```js
-var Multiply7 = eth.contract(contract.info.abiDefinition);
+var Multiply7 = ccm.contract(contract.info.abiDefinition);
 var multiply7 = new Multiply7(address);
 ```
 
@@ -295,7 +289,7 @@ source = "contract test {
        return a * 7;
    }
 }"
-contract = eth.compile.solidity(source)
+contract = ccm.compile.solidity(source)
 contentHash = admin.contractInfo.register(contract, "~/dapps/shared/contracts/test/info.json")
 // put it up on your favourite site:
 admin.contractInfo.registerUrl(contentHash, "http://dapphub.com/test/info.json")
@@ -308,7 +302,7 @@ Now you are done as a dev, so swap seats as it were and pretend that you are a u
 You need to start the client with the `--natspec` flag to enable smart confirmations and contractInfo fetching. You can also set it on the console with `admin.contractInfo.start()` and `admin.contractInfo.stop()`.
 
 ```
-geth --natspec --unlock primary console 2>> /tmp/eth.log
+gccm --natspec --unlock primary console 2>> /tmp/node.log
 ```
 
 Now at the console type:
@@ -335,14 +329,14 @@ When this transaction gets included in a block, somewhere on a lucky miner's com
 
 ```js
 // assume an existing unlocked primary account
-primary = eth.accounts[0];
+primary = ccm.accounts[0];
 
 // mine 10 blocks to generate ether
 admin.miner.start();
-admin.debug.waitForBlocks(eth.blockNumber+10);
+admin.debug.waitForBlocks(ccm.blockNumber+10);
 admin.miner.stop()  ;
 
-balance = web3.fromWei(eth.getBalance(primary), "ether");
+balance = web3.fromWei(ccm.getBalance(primary), "ether");
 
 admin.contractInfo.newRegistry(primary);
 
@@ -353,23 +347,23 @@ source = "contract test {\n" +
 "   }\n" +
 "} ";
 
-contract = eth.compile.solidity(source);
+contract = ccm.compile.solidity(source);
 
-contractaddress = eth.sendTransaction({from: primary, data: contract.code});
+contractaddress = ccm.sendTransaction({from: primary, data: contract.code});
 
-eth.getBlock("pending", true).transactions;
+ccm.getBlock("pending", true).transactions;
 
 admin.miner.start()
 // waits until block height is minimum the number given.
 // basically a sleep function on variable block units of time.
 
-admin.debug.waitForBlocks(eth.blockNumber+1);
+admin.debug.waitForBlocks(ccm.blockNumber+1);
 admin.miner.stop()
 
-code = eth.getCode(contractaddress);
+code = ccm.getCode(contractaddress);
 
 abiDef = JSON.parse('[{"constant":false,"inputs":[{"name":"a","type":"uint256"}],"name":"multiply","outputs":[{"name":"d","type":"uint256"}],"type":"function"}]');
-Multiply7 = eth.contract(abiDef);
+Multiply7 = ccm.contract(abiDef);
 multiply7 = new Multiply7(contractaddress);
 
 fortytwo = multiply7.multiply.call(6);
@@ -377,7 +371,7 @@ console.log("multiply7.multiply.call(6) => "+fortytwo);
 multiply7.multiply.sendTransaction(6, {from: primary})
 
 admin.miner.start();
-admin.debug.waitForBlocks(eth.blockNumber+1);
+admin.debug.waitForBlocks(ccm.blockNumber+1);
 admin.miner.stop();
 
 filename = "/tmp/info.json";
@@ -386,14 +380,14 @@ contenthash = admin.contractInfo.register(primary, contractaddress, contract, fi
 admin.contractInfo.registerUrl(primary, contenthash, "file://"+filename);
 
 admin.miner.start();
-admin.debug.waitForBlocks(eth.blockNumber+1);
+admin.debug.waitForBlocks(ccm.blockNumber+1);
 admin.miner.stop();
 
 info = admin.contractInfo.get(contractaddress);
 
 admin.contractInfo.start();
 abiDef = JSON.parse('[{"constant":false,"inputs":[{"name":"a","type":"uint256"}],"name":"multiply","outputs":[{"name":"d","type":"uint256"}],"type":"function"}]');
-Multiply7 = eth.contract(abiDef);
+Multiply7 = ccm.contract(abiDef);
 multiply7 = new Multiply7(contractaddress);
 fortytwo = multiply7.multiply.sendTransaction(6, { from: primary });
 

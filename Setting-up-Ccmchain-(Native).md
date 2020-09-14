@@ -1,23 +1,17 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 ## Dream API
 
 i.e., something I'm envisioning for *soon*(tm)
 
 ```go
-eth, err := eth.New(/*config*/)
+ccm, err := ccm.New(/*config*/)
 if err != nil {
     logger.Fatalln(err)
 }
 
 // State holds accounts without matching private keys
-state := eth.State()
+state := ccm.State()
 // wallet holds accounts with matching private keys
-wallet := eth.Wallet()
+wallet := ccm.Wallet()
 wallet.NewAccount() // create a new account (return Account)
 wallet.Accounts() // return []Account
 

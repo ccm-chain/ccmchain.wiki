@@ -1,20 +1,14 @@
-***
+To provide Ccmchain integration for your mobile applications, the very first thing you should be interested in doing is account management.
 
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
-To provide Ethereum integration for your mobile applications, the very first thing you should be interested in doing is account management.
-
-Although all current leading Ethereum implementations provide account management built in, it is ill advised to keep accounts in any location that is shared between multiple applications and/or multiple people. The same way you do not entrust your ISP (who is after all your gateway into the internet) with your login credentials; you should not entrust an Ethereum node (who is your gateway into the Ethereum network) with your credentials either. 
+Although all current leading Ccmchain implementations provide account management built in, it is ill advised to keep accounts in any location that is shared between multiple applications and/or multiple people. The same way you do not entrust your ISP (who is after all your gateway into the internet) with your login credentials; you should not entrust an Ccmchain node (who is your gateway into the Ccmchain network) with your credentials either. 
 
 The proper way to handle user accounts in your mobile applications is to do client side account management, everything self-contained within your own application. This way you can ensure as fine grained (or as coarse) access permissions to the sensitive data as deemed necessary, without relying on any third party application's functionality and/or vulnerabilities.
 
-To support this, `go-ethereum` provides a simple, yet thorough accounts library that gives you all the tools to do properly secured account management via encrypted keystores and passphrase protected accounts. You can leverage all the security of the `go-ethereum` crypto implementation while at the same time running everything in your own application.
+To support this, `ccmchain` provides a simple, yet thorough accounts library that gives you all the tools to do properly secured account management via encrypted keystores and passphrase protected accounts. You can leverage all the security of the `ccmchain` crypto implementation while at the same time running everything in your own application.
 
 ## Encrypted keystores
 
-Although handling your users' accounts locally on their own mobile device does provide certain security guarantees, access keys to Ethereum accounts should never lay around in clear-text form. As such, we provide an encrypted keystore that provides the proper security guarantees for you without requiring a thorough understanding from your part of the associated cryptographic primitives.
+Although handling your users' accounts locally on their own mobile device does provide certain security guarantees, access keys to Ccmchain accounts should never lay around in clear-text form. As such, we provide an encrypted keystore that provides the proper security guarantees for you without requiring a thorough understanding from your part of the associated cryptographic primitives.
 
 The important thing to know when using the encrypted keystore is that the cryptographic primitives used within can operate either in *standard* or *light* mode. The former provides a higher level of security at the cost of increased computational burden and resource consumption:
 
@@ -23,48 +17,48 @@ The important thing to know when using the encrypted keystore is that the crypto
 
 As such, *light* is more suitable for mobile applications, but you should be aware of the trade-offs nonetheless.
 
-*For those interested in the cryptographic and/or implementation details, the key-store uses the `secp256k1` elliptic curve as defined in the [Standards for Efficient Cryptography](http://www.secg.org/sec2-v2.pdf), implemented by the [`libsecp256k`](https://github.com/bitcoin-core/secp256k1) library and wrapped by [`github.com/ethereum/go-ethereum/accounts`](https://godoc.org/github.com/ethereum/go-ethereum/accounts). Accounts are stored on disk in the [Web3 Secret Storage](https://github.com/ethereum/wiki/wiki/Web3-Secret-Storage-Definition) format.*
+*For those interested in the cryptographic and/or implementation details, the key-store uses the `secp256k1` elliptic curve as defined in the [Standards for Efficient Cryptography](http://www.secg.org/sec2-v2.pdf), implemented by the [`libsecp256k`](https://github.com/bitcoin-core/secp256k1) library and wrapped by [`github.com/ccm-chain/ccmchain/accounts`](https://godoc.org/github.com/ccm-chain/ccmchain/accounts). Accounts are stored on disk in the [Web3 Secret Storage](https://github.com/ethereum/wiki/wiki/Web3-Secret-Storage-Definition) format.*
 
 ### Keystores on Android (Java)
 
-The encrypted keystore on Android is implemented by the `KeyStore` class from the `org.ethereum.geth` package. The configuration constants (for the *standard* or *light* security modes described above) are located in the `Geth` abstract class, similarly from the `org.ethereum.geth` package. Hence to do client side account management on Android, you'll need to import two classes into your Java code:
+The encrypted keystore on Android is implemented by the `KeyStore` class from the `org.ccmchain.gccm` package. The configuration constants (for the *standard* or *light* security modes described above) are located in the `Gccm` abstract class, similarly from the `org.ccmchain.gccm` package. Hence to do client side account management on Android, you'll need to import two classes into your Java code:
 
 ```java
-import org.ethereum.geth.Geth;
-import org.ethereum.geth.KeyStore;
+import org.ccmchain.gccm.Gccm;
+import org.ccmchain.gccm.KeyStore;
 ```
 
 Afterwards you can create a new encrypted keystore via:
 
 ```java
-KeyStore ks = new KeyStore("/path/to/keystore", Geth.LightScryptN, Geth.LightScryptP);
+KeyStore ks = new KeyStore("/path/to/keystore", Gccm.LightScryptN, Gccm.LightScryptP);
 ```
 
 The path to the keystore folder needs to be a location that is writable by the local mobile application but non-readable for other installed applications (for security reasons obviously), so we'd recommend placing it inside your app's data directory. If you are creating the `KeyStore` from within a class extending an Android object, you will most probably have access to the `Context.getFilesDir()` method via `this.getFilesDir()`, so you could set the keystore path to `this.getFilesDir() + "/keystore"`.
 
-The last two arguments of the `KeyStore` constructor are the crypto parameters defining how resource-intensive the keystore encryption should be. You can choose between `Geth.StandardScryptN, Geth.StandardScryptP`, `Geth.LightScryptN, Geth.LightScryptP` or specify your own numbers (please make sure you understand the underlying cryptography for this). We recommend using the *light* version. 
+The last two arguments of the `KeyStore` constructor are the crypto parameters defining how resource-intensive the keystore encryption should be. You can choose between `Gccm.StandardScryptN, Gccm.StandardScryptP`, `Gccm.LightScryptN, Gccm.LightScryptP` or specify your own numbers (please make sure you understand the underlying cryptography for this). We recommend using the *light* version. 
 
 ### Keystores on iOS (Swift 3)
 
-The encrypted keystore on iOS is implemented by the `GethKeyStore` class from the `Geth` framework. The configuration constants (for the *standard* or *light* security modes described above) are located in the same namespace as global variables. Hence to do client side account management on iOS, you'll need to import the framework into your Swift code:
+The encrypted keystore on iOS is implemented by the `GccmKeyStore` class from the `Gccm` framework. The configuration constants (for the *standard* or *light* security modes described above) are located in the same namespace as global variables. Hence to do client side account management on iOS, you'll need to import the framework into your Swift code:
 
 ```swift
-import Geth
+import Gccm
 ```
 
 Afterwards you can create a new encrypted account manager via:
 
 ```swift
-let ks = GethNewKeyStore("/path/to/keystore", GethLightScryptN, GethLightScryptP);
+let ks = GccmNewKeyStore("/path/to/keystore", GccmLightScryptN, GccmLightScryptP);
 ```
 
 The path to the keystore folder needs to be a location that is writable by the local mobile application but non-readable for other installed applications (for security reasons obviously), so we'd recommend placing it inside your app's document directory. You should be able to retrieve the document directory via `let datadir = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true)[0]`, so you could set the keystore path to `datadir + "/keystore"`.
 
-The last two arguments of the `GethNewKeyStore` factory method are the crypto parameters defining how resource-intensive the keystore encryption should be. You can choose between `GethStandardScryptN, GethStandardScryptP`, `GethLightScryptN, GethLightScryptP` or specify your own numbers (please make sure you understand the underlying cryptography for this). We recommend using the *light* version.
+The last two arguments of the `GccmNewKeyStore` factory method are the crypto parameters defining how resource-intensive the keystore encryption should be. You can choose between `GccmStandardScryptN, GccmStandardScryptP`, `GccmLightScryptN, GccmLightScryptP` or specify your own numbers (please make sure you understand the underlying cryptography for this). We recommend using the *light* version.
 
 ## Account lifecycle
 
-Having created an encrypted keystore for your Ethereum accounts, you can use this for the entire account lifecycle requirements of your mobile application. This includes the basic functionality of creating new accounts and deleting existing ones; as well as the more advanced functionality of updating access credentials, exporting existing accounts, and importing them on another device.
+Having created an encrypted keystore for your Ccmchain accounts, you can use this for the entire account lifecycle requirements of your mobile application. This includes the basic functionality of creating new accounts and deleting existing ones; as well as the more advanced functionality of updating access credentials, exporting existing accounts, and importing them on another device.
 
 Although the keystore defines the encryption strength it uses to store your accounts, there is no global master password that can grant access to all of them. Rather each account is maintained individually, and stored on disk in its [encrypted format](https://github.com/ethereum/wiki/wiki/Web3-Secret-Storage-Definition) individually, ensuring a much cleaner and stricter separation of credentials.
 
@@ -80,7 +74,7 @@ This individuality however means that any operation requiring access to an accou
 
 ### Accounts on Android (Java)
 
-An Ethereum account on Android is implemented by the `Account` class from the `org.ethereum.geth` package. Assuming we already have an instance of a `KeyStore` called `ks` from the previous section, we can easily execute all of the described lifecycle operations with a handful of function calls.
+An Ccmchain account on Android is implemented by the `Account` class from the `org.ccmchain.gccm` package. Assuming we already have an instance of a `KeyStore` called `ks` from the previous section, we can easily execute all of the described lifecycle operations with a handful of function calls.
 
 ```java
 // Create a new account with the specified encryption passphrase.
@@ -101,11 +95,11 @@ ks.deleteAccount(newAcc, "Update password");
 Account impAcc = ks.importKey(jsonAcc, "Export password", "Import password");
 ```
 
-*Although instances of `Account` can be used to access various information about specific Ethereum accounts, they do not contain any sensitive data (such as passphrases or private keys), rather act solely as identifiers for client code and the keystore.*
+*Although instances of `Account` can be used to access various information about specific Ccmchain accounts, they do not contain any sensitive data (such as passphrases or private keys), rather act solely as identifiers for client code and the keystore.*
 
 ### Accounts on iOS (Swift 3)
 
-An Ethereum account on iOS is implemented by the `GethAccount` class from the `Geth` framework. Assuming we already have an instance of a `GethKeyStore` called `ks` from the previous section, we can easily execute all of the described lifecycle operations with a handful of function calls.
+An Ccmchain account on iOS is implemented by the `GccmAccount` class from the `Gccm` framework. Assuming we already have an instance of a `GccmKeyStore` called `ks` from the previous section, we can easily execute all of the described lifecycle operations with a handful of function calls.
 
 ```swift
 // Create a new account with the specified encryption passphrase.
@@ -126,11 +120,11 @@ try! ks?.delete(newAcc, passphrase: "Update password")
 let impAcc  = try! ks?.importKey(jsonKey, passphrase: "Export password", newPassphrase: "Import password")
 ```
 
-*Although instances of `GethAccount` can be used to access various information about specific Ethereum accounts, they do not contain any sensitive data (such as passphrases or private keys), rather act solely as identifiers for client code and the keystore.*
+*Although instances of `GccmAccount` can be used to access various information about specific Ccmchain accounts, they do not contain any sensitive data (such as passphrases or private keys), rather act solely as identifiers for client code and the keystore.*
 
 ## Signing authorization
 
-As mentioned above, account objects do not hold the sensitive private keys of the associated Ethereum accounts, but are merely placeholders to identify the cryptographic keys with. All operations that require authorization (e.g. transaction signing) are performed by the account manager after granting it access to the private keys.
+As mentioned above, account objects do not hold the sensitive private keys of the associated Ccmchain accounts, but are merely placeholders to identify the cryptographic keys with. All operations that require authorization (e.g. transaction signing) are performed by the account manager after granting it access to the private keys.
 
 There are a few different ways one can authorize the account manager to execute signing operations, each having its advantages and drawbacks. Since the different methods have wildly different security guarantees, it is essential to be clear on how each works:
 
@@ -170,16 +164,16 @@ signed = ks.signTx(signer, tx, chain);
 
 ### Signing on iOS (Swift 3)
 
-Assuming we already have an instance of a `GethKeyStore` called `ks` from the previous sections, we can create a new account to sign transactions with via it's already demonstrated `newAccount` method; and to avoid going into transaction creation for now, we can hard-code a random transaction to sign instead.
+Assuming we already have an instance of a `GccmKeyStore` called `ks` from the previous sections, we can create a new account to sign transactions with via it's already demonstrated `newAccount` method; and to avoid going into transaction creation for now, we can hard-code a random transaction to sign instead.
 
 ```swift
 // Create a new account to sign transactions with
 var error: NSError?
 let signer = try! ks?.newAccount("Signer password")
         
-let to    = GethNewAddressFromHex("0x0000000000000000000000000000000000000000", &error)
-let tx    = GethNewTransaction(1, to, GethNewBigInt(0), GethNewBigInt(0), GethNewBigInt(0), nil) // Random empty transaction
-let chain = GethNewBigInt(1) // Chain identifier of the main net
+let to    = GccmNewAddressFromHex("0x0000000000000000000000000000000000000000", &error)
+let tx    = GccmNewTransaction(1, to, GccmNewBigInt(0), GccmNewBigInt(0), GccmNewBigInt(0), nil) // Random empty transaction
+let chain = GccmNewBigInt(1) // Chain identifier of the main net
 ```
 
 *Note, although Swift usually rewrites `NSError` returns to throws, this particular instance seems to have been missed for some reason (possibly due to it being a constructor). It will be fixed in a later version of the iOS bindings when the appropriate fixed are implemented upstream in the `gomobile` project.*

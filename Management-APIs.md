@@ -1,21 +1,15 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
-Beside the official [DApp APIs](https://github.com/ethereum/wiki/wiki/JSON-RPC) interface go-ethereum
+Beside the official [DApp APIs](https://github.com/ethereum/wiki/wiki/JSON-RPC) interface ccmchain 
 has support for additional management APIs. Similar to the DApp APIs, these are also provided using
-[JSON-RPC](http://www.jsonrpc.org/specification) and follow exactly the same conventions. Geth comes
+[JSON-RPC](http://www.jsonrpc.org/specification) and follow exactly the same conventions. Gccm comes
 with a console client which has support for all additional APIs described here.
 
 ## Enabling the management APIs
 
-To offer these APIs over the Geth RPC endpoints, please specify them with the `--${interface}api`
+To offer these APIs over the Gccm RPC endpoints, please specify them with the `--${interface}api`
 command line argument (where `${interface}` can be `rpc` for the HTTP endpoint, `ws` for the WebSocket
 endpoint and `ipc` for the unix socket (Unix) or named pipe (Windows) endpoint).
 
-For example: `geth --ipcapi admin,eth,miner --rpcapi eth,web3 --rpc`
+For example: `gccm --ipcapi admin,ccm,miner --rpcapi ccm,web3 --rpc`
 
 * Enables the admin, official DApp and miner API over the IPC interface
 * Enables the official DApp and web3 API over the HTTP interface
@@ -24,14 +18,14 @@ The HTTP RPC interface must be explicitly enabled using the `--rpc` flag.
 
 Please note, offering an API over the HTTP (`rpc`) or WebSocket (`ws`) interfaces will give everyone
 access to the APIs who can access this interface (DApps, browser tabs, etc). Be careful which APIs
-you enable. By default Geth enables all APIs over the IPC (`ipc`) interface and only the `db`, `eth`,
+you enable. By default Gccm enables all APIs over the IPC (`ipc`) interface and only the `db`, `ccm`,
 `net` and `web3` APIs over the HTTP and WebSocket interfaces.
 
 To determine which APIs an interface provides, the `modules` JSON-RPC method can be invoked. For
 example over an `ipc` interface on unix systems:
 
 ```
-echo '{"jsonrpc":"2.0","method":"rpc_modules","params":[],"id":1}' | nc -U $datadir/geth.ipc
+echo '{"jsonrpc":"2.0","method":"rpc_modules","params":[],"id":1}' | nc -U $datadir/gccm.ipc
 ```
 
 will give all enabled modules including the version number:
@@ -44,7 +38,7 @@ will give all enabled modules including the version number:
       "admin":"1.0",
       "db":"1.0",
       "debug":"1.0",
-      "eth":"1.0",
+      "ccm":"1.0",
       "miner":"1.0",
       "net":"1.0",
       "personal":"1.0",
@@ -61,14 +55,14 @@ These additional APIs follow the same conventions as the official DApp APIs. Web
 [extended](https://github.com/ethereum/web3.js/pull/229) and used to consume these additional APIs. 
 
 The different functions are split into multiple smaller logically grouped APIs. Examples are given
-for the [JavaScript console](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console) but
+for the [JavaScript console](https://github.com/ccm-chain/ccmchain/wiki/JavaScript-Console) but
 can easily be converted to an RPC request.
 
 **2 examples:**
 
 * Console: `miner.start()`
 
-* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}' | nc -U $datadir/geth.ipc`
+* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":1}' | nc -U $datadir/gccm.ipc`
 
 * HTTP: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[],"id":74}' localhost:8545`
 
@@ -76,17 +70,17 @@ With the number of THREADS as an arguments:
 
 * Console: `miner.start(4)`
 
-* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[4],"id":1}' | nc -U $datadir/geth.ipc`
+* IPC: `echo '{"jsonrpc":"2.0","method":"miner_start","params":[4],"id":1}' | nc -U $datadir/gccm.ipc`
 
 * HTTP: `curl -X POST --data '{"jsonrpc":"2.0","method":"miner_start","params":[4],"id":74}' localhost:8545`
 
 ## List of management APIs
 
-Beside the officially exposed DApp API namespaces (`eth`, `shh`, `web3`), Geth provides the following
+Beside the officially exposed DApp API namespaces (`ccm`, `shh`, `web3`), Gccm provides the following
 extra management API namespaces:
 
-* `admin`: Geth node management
-* `debug`: Geth node debugging
+* `admin`: Gccm node management
+* `debug`: Gccm node debugging
 * `miner`: Miner and [DAG](https://github.com/ethereum/wiki/wiki/Ethash-DAG) management
 * `personal`: Account management
 * `txpool`: Transaction pool inspection
@@ -98,7 +92,7 @@ extra management API namespaces:
 | [nodeInfo](#admin_nodeinfo)  | [cpuProfile](#debug_cpuProfile)                   | [start](#miner_start)               | [listAccounts](#personal_listaccounts)   | [status](#txpool_status)   |
 | [peers](#admin_peers)        | [dumpBlock](#debug_dumpblock)                     | [stop](#miner_stop)                 | [lockAccount](#personal_lockaccount)     |                            |
 | [setSolc](#admin_setcolc)    | [gcStats](#debug_gcStats)                         | [getHashrate](#miner_gethashrate)   | [newAccount](#personal_newaccount)       |                            |
-| [startRPC](#admin_startrpc)  | [getBlockRlp](#debug_getblockrlp)                 | [setEtherbase](#miner_setetherbase) | [unlockAccount](#personal_unlockaccount) |                            |
+| [startRPC](#admin_startrpc)  | [getBlockRlp](#debug_getblockrlp)                 | [setCoinbase](#miner_setcoinbase) | [unlockAccount](#personal_unlockaccount) |                            |
 | [startWS](#admin_startws)    | [goTrace](#debug_goTrace)                         |                                     | [sendTransaction](#personal_sendtransaction) |                        |
 | [stopRPC](#admin_stoprpc)    | [memStats](#debug_memStats)                       |                                     | [sign](#personal_sign)                   |                            |
 | [stopWS](#admin_stopws)      | [seedHash](#debug_seedhash)[sign](#personal_sign)|                                      |                                          |                            |
@@ -122,7 +116,7 @@ extra management API namespaces:
 ## Admin
 
 The `admin` API gives you access to several non-standard RPC methods, which will allow you to have
-a fine grained control over your Geth instance, including but not limited to network peer and RPC
+a fine grained control over your Gccm instance, including but not limited to network peer and RPC
 endpoint management.
 
 ### admin_addPeer
@@ -150,7 +144,7 @@ true
 
 ### admin_datadir
 
-The `datadir` administrative property can be queried for the absolute path the running Geth node
+The `datadir` administrative property can be queried for the absolute path the running Gccm node
 currently uses to store all its databases.
 
 | Client  | Method invocation                 |
@@ -163,16 +157,16 @@ currently uses to store all its databases.
 
 ```javascript
 > admin.datadir
-"/home/karalabe/.ethereum"
+"/home/karalabe/.ccmchain"
 ```
 
 ### admin_nodeInfo
 
 The `nodeInfo` administrative property can be queried for all the information known about the running
-Geth node at the networking granularity. These include general information about the node itself as a
+Gccm node at the networking granularity. These include general information about the node itself as a
 participant of the [ÐΞVp2p](https://github.com/ethereum/wiki/wiki/%C3%90%CE%9EVp2p-Wire-Protocol) P2P
 overlay protocol, as well as specialized information added by each of the running application protocols
-(e.g. `eth`, `les`, `shh`, `bzz`).
+(e.g. `ccm`, `les`, `shh`, `bzz`).
 
 | Client  | Method invocation                         |
 |:-------:|-------------------------------------------|
@@ -189,13 +183,13 @@ overlay protocol, as well as specialized information added by each of the runnin
   id: "44826a5d6a55f88a18298bca4773fca5749cdc3a5c9f308aa7d810e9b31123f3e7c5fba0b1d70aac5308426f47df2a128a6747040a3815cc7dd7167d03be320d",
   ip: "::",
   listenAddr: "[::]:30303",
-  name: "Geth/v1.5.0-unstable/linux/go1.6",
+  name: "Gccm/v1.5.0-unstable/linux/go1.6",
   ports: {
     discovery: 30303,
     listener: 30303
   },
   protocols: {
-    eth: {
+    ccm: {
       difficulty: 17334254859343145000,
       genesis: "0xd4e56740f876aef8c010b86a40d5f56745a118d0906a34e69aec8c0db1cb8fa3",
       head: "0xb83f73fbe6220c111136aefd27b160bf4a34085c65ba89f24246b3162257c36a",
@@ -211,7 +205,7 @@ The `peers` administrative property can be queried for all the information known
 remote nodes at the networking granularity. These include general information about the nodes themselves
 as participants of the [ÐΞVp2p](https://github.com/ethereum/wiki/wiki/%C3%90%CE%9EVp2p-Wire-Protocol)
 P2P overlay protocol, as well as specialized information added by each of the running application
-protocols (e.g. `eth`, `les`, `shh`, `bzz`).
+protocols (e.g. `ccm`, `les`, `shh`, `bzz`).
 
 | Client  | Method invocation                        |
 |:-------:|------------------------------------------|
@@ -224,30 +218,30 @@ protocols (e.g. `eth`, `les`, `shh`, `bzz`).
 ```javascript
 > admin.peers
 [{
-    caps: ["eth/61", "eth/62", "eth/63"],
+    caps: ["ccm/61", "ccm/62", "ccm/63"],
     id: "08a6b39263470c78d3e4f58e3c997cd2e7af623afce64656cfc56480babcea7a9138f3d09d7b9879344c2d2e457679e3655d4b56eaff5fd4fd7f147bdb045124",
-    name: "Geth/v1.5.0-unstable/linux/go1.5.1",
+    name: "Gccm/v1.5.0-unstable/linux/go1.5.1",
     network: {
       localAddress: "192.168.0.104:51068",
       remoteAddress: "71.62.31.72:30303"
     },
     protocols: {
-      eth: {
+      ccm: {
         difficulty: 17334052235346465000,
         head: "5794b768dae6c6ee5366e6ca7662bdff2882576e09609bf778633e470e0e7852",
         version: 63
       }
     }
 }, /* ... */ {
-    caps: ["eth/61", "eth/62", "eth/63"],
+    caps: ["ccm/61", "ccm/62", "ccm/63"],
     id: "fcad9f6d3faf89a0908a11ddae9d4be3a1039108263b06c96171eb3b0f3ba85a7095a03bb65198c35a04829032d198759edfca9b63a8b69dc47a205d94fce7cc",
-    name: "Geth/v1.3.5-506c9277/linux/go1.4.2",
+    name: "Gccm/v1.3.5-506c9277/linux/go1.4.2",
     network: {
       localAddress: "192.168.0.104:55968",
       remoteAddress: "121.196.232.205:30303"
     },
     protocols: {
-      eth: {
+      ccm: {
         difficulty: 17335165914080772000,
         head: "5794b768dae6c6ee5366e6ca7662bdff2882576e09609bf778633e470e0e7852",
         version: 63
@@ -259,11 +253,11 @@ protocols (e.g. `eth`, `les`, `shh`, `bzz`).
 ### admin_setSolc
 
 The `setSolc` administrative method sets the Solidity compiler path to be used by the node when
-invoking the `eth_compileSolidity` RPC method. The Solidity compiler path defaults to `/usr/bin/solc`
+invoking the `ccm_compileSolidity` RPC method. The Solidity compiler path defaults to `/usr/bin/solc`
 if not set, so you only need to change it for using a non-standard compiler location.
 
 The method accepts an absolute path to the Solidity compiler to use (specifying a relative path
-would depend on the current – to the user unknown – working directory of Geth), and returns the
+would depend on the current – to the user unknown – working directory of Gccm), and returns the
 version string reported by `solc --version`.
 
 | Client  | Method invocation                               |
@@ -287,7 +281,7 @@ API webserver to handle client requests. All the parameters are optional:
 * `host`: network interface to open the listener socket on (defaults to `"localhost"`)
 * `port`: network port to open the listener socket on (defaults to `8545`)
 * `cors`: [cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) header to use (defaults to `""`)
-* `apis`: API modules to offer over this interface (defaults to `"eth,net,web3"`)
+* `apis`: API modules to offer over this interface (defaults to `"ccm,net,web3"`)
 
 The method returns a boolean flag specifying whether the HTTP RPC listener was opened or not. Please note, only one HTTP endpoint is allowed to be active at any time.
 
@@ -312,7 +306,7 @@ API webserver to handle client requests. All the parameters are optional:
 * `host`: network interface to open the listener socket on (defaults to `"localhost"`)
 * `port`: network port to open the listener socket on (defaults to `8546`)
 * `cors`: [cross-origin resource sharing](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) header to use (defaults to `""`)
-* `apis`: API modules to offer over this interface (defaults to `"eth,net,web3"`)
+* `apis`: API modules to offer over this interface (defaults to `"ccm,net,web3"`)
 
 The method returns a boolean flag specifying whether the WebSocket RPC listener was opened or not. Please note, only one WebSocket endpoint is allowed to be active at any time.
 
@@ -821,7 +815,7 @@ If you want to see messages from a particular Go package (directory)
 and all subdirectories, use:
 
 ``` javascript
-> debug.vmodule("eth/*=6")
+> debug.vmodule("ccm/*=6")
 ```
 
 If you want to restrict messages to a particular package (e.g. p2p)
@@ -838,12 +832,12 @@ If you want to see log messages from a particular source file, use
 ```
 
 You can compose these basic patterns. If you want to see all
-output from peer.go in a package below eth (eth/peer.go,
-eth/downloader/peer.go) as well as output from package p2p
+output from peer.go in a package below ccm (protocol/peer.go,
+protocol/downloader/peer.go) as well as output from package p2p
 at level <= 5, use:
 
 ``` javascript
-debug.vmodule("eth/*/peer.go=6,p2p=5")
+debug.vmodule("protocol/*/peer.go=6,p2p=5")
 ```
 
 ### debug_writeBlockProfile
@@ -918,15 +912,15 @@ Stop the CPU mining operation.
 | RPC     | `{"method": "miner_stop", "params": []}`     |
 
 
-### miner_setEtherBase
+### miner_setCoinBase
 
-Sets the etherbase, where mining rewards will go. 
+Sets the coinbase, where mining rewards will go. 
 
 | Client  | Method invocation                                           |
 |:-------:|-------------------------------------------------------------|
-| Go      | `miner.SetEtherbase(common.Address) bool`                   |
-| Console | `miner.setEtherbase(address)`                               |
-| RPC     | `{"method": "miner_setEtherbase", "params": [address]}`     |
+| Go      | `miner.SetCoinbase(common.Address) bool`                   |
+| Console | `miner.setCoinbase(address)`                               |
+| RPC     | `{"method": "miner_setCoinbase", "params": [address]}`     |
 
 
 ## Personal
@@ -947,7 +941,7 @@ Returns the address of the new account.
 
 ### personal_listAccounts
 
-Returns all the Ethereum account addresses of all keys
+Returns all the Ccmchain account addresses of all keys
 in the key store.
 
 | Client    | Method invocation                                   |
@@ -978,7 +972,7 @@ Generates a new private key and stores it in the key store directory.
 The key file is encrypted with the given passphrase.
 Returns the address of the new account.
 
-At the geth console, `newAccount` will prompt for a passphrase when 
+At the gccm console, `newAccount` will prompt for a passphrase when 
 it is not supplied as the argument.
 
 | Client    | Method invocation                                       |
@@ -1012,9 +1006,9 @@ the passphrase interactively.
 
 The unencrypted key will be held in memory until the unlock duration expires.
 If the unlock duration defaults to 300 seconds. An explicit duration
-of zero seconds unlocks the key until geth exits.
+of zero seconds unlocks the key until gccm exits.
 
-The account can be used with `eth_sign` and `eth_sendTransaction` while it is unlocked.
+The account can be used with `ccm_sign` and `ccm_sendTransaction` while it is unlocked.
  
 | Client    | Method invocation                                                          |
 | :-------: | -------------------------------------------------------------------------- |
@@ -1051,14 +1045,14 @@ true
 
 Validate the given passphrase and submit transaction.
 
-The transaction is the same argument as for `eth_sendTransaction` and contains the `from` address. If the passphrase can be used to decrypt the private key belogging to `tx.from` the transaction is verified, signed and send onto the network. The account is not unlocked globally in the node and cannot be used in other RPC calls.
+The transaction is the same argument as for `ccm_sendTransaction` and contains the `from` address. If the passphrase can be used to decrypt the private key belogging to `tx.from` the transaction is verified, signed and send onto the network. The account is not unlocked globally in the node and cannot be used in other RPC calls.
 
 | Client    | Method invocation                                                |
 | :-------: | -----------------------------------------------------------------|
 | Console   | `personal.sendTransaction(tx, passphrase)`                       |
 | RPC       | `{"method": "personal_sendTransaction", "params": [tx, string]}` |
 
-*Note, prior to Geth 1.5, please use `personal_signAndSendTransaction` as that was the original introductory name and only later renamed to the current final version.*
+*Note, prior to Gccm 1.5, please use `personal_signAndSendTransaction` as that was the original introductory name and only later renamed to the current final version.*
 
 #### Examples
 
@@ -1071,10 +1065,10 @@ undefined
 
 ### personal_sign
 
-The sign method calculates an Ethereum specific signature with:
-`sign(keccack256("\x19Ethereum Signed Message:\n" + len(message) + message)))`.
+The sign method calculates an Ccmchain specific signature with:
+`sign(keccack256("\x19Ccmchain Signed Message:\n" + len(message) + message)))`.
 
-By adding a prefix to the message makes the calculated signature recognisable as an Ethereum specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
+By adding a prefix to the message makes the calculated signature recognisable as an Ccmchain specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
 
 See ecRecover to verify the signature.
 

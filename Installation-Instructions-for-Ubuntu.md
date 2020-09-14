@@ -1,49 +1,43 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 ## Installing from PPA
 
 ```shell
 sudo apt-get install software-properties-common
-sudo add-apt-repository -y ppa:ethereum/ethereum
+sudo add-apt-repository -y ppa:ccmchain/ccmchain
 sudo apt-get update
-sudo apt-get install ethereum
+sudo apt-get install ccmchain
 ```
 
-If you want to stay on the bleeding edge, install the `ethereum-unstable` package instead.
+If you want to stay on the bleeding edge, install the `ccmchain-unstable` package instead.
 
-After installing, run `geth account new` to create an account on your node.
+After installing, run `gccm account new` to create an account on your node.
 
-You should now be able to run `geth` and connect to the network.
+You should now be able to run `gccm` and connect to the network.
 
-Make sure to check the different options and commands with `geth --help`
+Make sure to check the different options and commands with `gccm --help`
 
-You can alternatively install only the `geth` CLI with `apt-get install geth` if you don't want to install the other utilities (`bootnode`, `evm`, `disasm`, `rlpdump`, `ethtest`).
+You can alternatively install only the `gccm` CLI with `apt-get install gccm` if you don't want to install the other utilities (`bootnode`, `evm`, `disasm`, `rlpdump`).
 
 ## Building from source
 
-### Building Geth (command line client)
+### Building Gccm (command line client)
 
 Clone the repository to a directory of your choosing:
 
 ```shell
-git clone https://github.com/ethereum/go-ethereum
+git clone https://github.com/ccm-chain/ccmchain
 ```
 Install latest distribution of [Go](https://golang.org/) if you don't have it already.
 
-Building `geth` requires Go and C compilers to be installed:
+Building `gccm` requires Go and C compilers to be installed:
 
 ```shell
 sudo apt-get install -y build-essential
 ```
 
-Finally, build the `geth` program using the following command.
+Finally, build the `gccm` program using the following command.
 ```shell
-cd go-ethereum
-make geth
+cd ccmchain
+make gccm
 ```
 
-You can now run `build/bin/geth` to start your node.
+You can now run `build/bin/gccm` to start your node.

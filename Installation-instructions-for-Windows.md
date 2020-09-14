@@ -1,27 +1,21 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 # Binaries
 
 ## Download stable binaries
 
-All versions of Geth are built and available for download at https://geth.ethereum.org/downloads/.
+All versions of Gccm are built and available for download at https://gccm.ccmchain.org/downloads/.
 
-The download page provides an installer as well as a zip file. The installer puts geth into your
+The download page provides an installer as well as a zip file. The installer puts gccm into your
 PATH automatically. The zip file contains the command .exe files and can be used without installing.
 
 1. Download zip file
-1. Extract geth.exe from zip
+1. Extract gccm.exe from zip
 1. Open a command prompt
-1. chdir <path to geth.exe>
-1. open geth.exe
+1. chdir <path to gccm.exe>
+1. open gccm.exe
 
 # Source
 
-## Compiling geth with tools from chocolatey
+## Compiling gccm with tools from chocolatey
 
 The Chocolatey package manager provides an easy way to get
 the required build tools installed. If you don't have chocolatey yet,
@@ -56,14 +50,14 @@ C:\Users\xxx> set "GOPATH=%USERPROFILE%"
 C:\Users\xxx> set "Path=%USERPROFILE%\bin;%Path%"
 C:\Users\xxx> setx GOPATH "%GOPATH%"
 C:\Users\xxx> setx Path "%Path%"
-C:\Users\xxx> mkdir src\github.com\ethereum
-C:\Users\xxx> git clone https://github.com/ethereum/go-ethereum src\github.com\ethereum\go-ethereum
-C:\Users\xxx> cd src\github.com\ethereum\go-ethereum
+C:\Users\xxx> mkdir src\github.com\ccm-chain
+C:\Users\xxx> git clone https://github.com/ccm-chain/ccmchain src\github.com\ccm-chain\ccmchain
+C:\Users\xxx> cd src\github.com\ccm-chain\ccmchain
 C:\Users\xxx> go get -u -v golang.org/x/net/context
 ```
 
-Finally, the command to compile geth is:
+Finally, the command to compile gccm is:
 
 ```text
-C:\Users\xxx\src\github.com\ethereum\go-ethereum> go install -v ./cmd/...
+C:\Users\xxx\src\github.com\ccm-chain\ccmchain> go install -v ./cmd/...
 ```

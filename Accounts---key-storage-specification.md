@@ -1,9 +1,3 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 **THIS PAGE IS PARTLY OUTDATED! TODO: REFACTOR OR DELETE**
 
 # Accounts / key storage specification
@@ -21,7 +15,7 @@ This is an attempt to compile a single, written specification from the multiple 
 
 # Background
 
-Up until Ethereum PoC 8, the Go client has used a single, default key in plaintext on disk for use as wallet and for signing all txs. We want to extend this to have a more generic key storage supporting multiple keys. We also want an "accounts" abstraction over these keys where an account corresponds to a key, and a user can have multiple accounts and be able to send / receive to any of them.
+Up until Ccmchain PoC 8, the Go client has used a single, default key in plaintext on disk for use as wallet and for signing all txs. We want to extend this to have a more generic key storage supporting multiple keys. We also want an "accounts" abstraction over these keys where an account corresponds to a key, and a user can have multiple accounts and be able to send / receive to any of them.
 
 The goal of this is to support better wallet / account functionality both in Mist as well as in DAPPs.
 
@@ -43,7 +37,7 @@ The key storage must support:
 
 ## Account Manager
 
-0. Account == address of an Ethereum account == address of EC public key of EC private key the user controls.
+0. Account == address of an Ccmchain account == address of EC public key of EC private key the user controls.
 
 The account manager must support:
 
@@ -51,7 +45,7 @@ The account manager must support:
 2. Multiple, unique accounts.
 3. Persistence of accounts (e.g. on disk)
 4. An account is mapped to a single key.
-5. The account is identifiable by some public, non-sensitive data. E.g. the Ethereum address of a EC keypair can be used as account identifier / address.
+5. The account is identifiable by some public, non-sensitive data. E.g. the Ccmchain address of a EC keypair can be used as account identifier / address.
 
 ## Mist
 

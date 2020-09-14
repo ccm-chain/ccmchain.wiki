@@ -1,12 +1,6 @@
-***
+Building Gccm for Android is a non trivial task, as it requires cross compiling external C dependencies ([GNU Arithmetic Library](https://gmplib.org/)); internal C dependencies ([ethash](https://github.com/ethereum/ethash)); as well as the entire CGO enabled Go code-base to Android. This is further complicated by the Position Independent Executables (PIE) security feature introduced since Android 4.1 Jelly Bean, requiring different compiler and linker options based on the target Android platform version.
 
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
-Building Geth for Android is a non trivial task, as it requires cross compiling external C dependencies ([GNU Arithmetic Library](https://gmplib.org/)); internal C dependencies ([ethash](https://github.com/ethereum/ethash)); as well as the entire CGO enabled Go code-base to Android. This is further complicated by the Position Independent Executables (PIE) security feature introduced since Android 4.1 Jelly Bean, requiring different compiler and linker options based on the target Android platform version.
-
-To cope with all the build issues, the [`xgo`](https://github.com/karalabe/xgo) CGO enabled Go cross compiler is used, which assembles an entire multi-platform cross compiler suite into a single mega docker container. Details about using `xgo` can be found in the project's [README](https://github.com/karalabe/xgo/blob/master/README.md), with Ethereum specifics on the go-ethereum cross compilation [wiki page](https://github.com/ethereum/go-ethereum/wiki/Cross-compiling-Ethereum).
+To cope with all the build issues, the [`xgo`](https://github.com/karalabe/xgo) CGO enabled Go cross compiler is used, which assembles an entire multi-platform cross compiler suite into a single mega docker container. Details about using `xgo` can be found in the project's [README](https://github.com/karalabe/xgo/blob/master/README.md), with Ethereum specifics on the ccmchain cross compilation [wiki page](https://github.com/ccm-chain/ccmchain/wiki/Cross-compiling-Ccmchain).
 
 TL;DR
 
@@ -38,7 +32,7 @@ List of devices attached
 Deploying the binary to an Android device can be done in two steps. First copy the binary into the non-executable `sdcard` filesystem on the device. You may be asked the first time by the device to grant developer permission (also developer mode should be enabled on the devices prior).
 
 ```
-$ adb push $PATH_TO_BINARY/geth-android-16-arm /sdcard/
+$ adb push $PATH_TO_BINARY/gccm-android-16-arm /sdcard/
 1984 KB/s (23213348 bytes in 11.421s)
 ```
 
@@ -46,9 +40,9 @@ Then the binary needs to be moved to a file system with executable permissions, 
 
 ```
 $ adb shell
-$ cp /sdcard/geth-android-16-arm /data/local/tmp/geth
+$ cp /sdcard/gccm-android-16-arm /data/local/tmp/gccm
 $ cd /data/local/tmp
-$ chmod 751 geth
+$ chmod 751 gccm
 ```
 
 ## Running the deployed binary
@@ -56,14 +50,14 @@ $ chmod 751 geth
 After pushing the binary to the device and setting the appropriate permissions, you may execute Geth straight from the Android Debug Bridge shell:
 
 ```
-$ ./geth
-I0911 11:09:05.329120    1427 cmd.go:125] Starting Geth/v1.1.0/android/go1.5.1
+$ ./gccm
+I0911 11:09:05.329120    1427 cmd.go:125] Starting Gccm/v1.1.0/android/go1.5.1
 I0911 11:09:05.466782    1427 server.go:311] Starting Server
 I0911 11:09:05.823965    1427 udp.go:207] Listening, enode://824e1a16bd6cb9931bec1ab6268cd76571936d5674505d53c7409b2b860cd9e396a66c7fe4c3ad4e60c43fe42408920e33aaf3e7bbdb6123f8094dbc423c2bb1@[::]:30303
 I0911 11:09:05.832037    1427 backend.go:560] Server started
 I0911 11:09:05.848936    1427 server.go:552] Listening on [::]:30303
 ```
 
-A fancier way would be to start a terminal emulator on the Android device itself and run the binary expressly from it (remember, deployed at `/data/local/tmp/geth`):
+A fancier way would be to start a terminal emulator on the Android device itself and run the binary expressly from it (remember, deployed at `/data/local/tmp/gccm`):
 
-![Geth on Android](http://i.imgur.com/wylOsBL.jpg)
+![Gccm on Android](http://i.imgur.com/wylOsBL.jpg)

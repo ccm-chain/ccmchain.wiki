@@ -1,55 +1,49 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 ## Installing with Homebrew
 
-By far the easiest way to install go-ethereum is to use our
+By far the easiest way to install ccmchain is to use our
 Homebrew tap. If you don't have Homebrew, [install it first](http://brew.sh).
 
-Then run the following commands to add the tap and install `geth`:
+Then run the following commands to add the tap and install `gccm`:
 
 ```shell
-brew tap ethereum/ethereum
-brew install ethereum
+brew tap ccmchain/ccmchain
+brew install ccmchain
 ```
 
 You can install the develop branch by running `--devel`:
 
 ```shell
-brew install ethereum --devel
+brew install ccmchain --devel
 ```
 
-After installing, run `geth account new` to create an account on your node.
+After installing, run `gccm account new` to create an account on your node.
 
-You should now be able to run `geth` and connect to the network.
+You should now be able to run `gccm` and connect to the network.
 
-Make sure to check the different options and commands with `geth --help`
+Make sure to check the different options and commands with `gccm --help`
 
 For options and patches, see: https://github.com/ethereum/homebrew-ethereum
 
 ## Building from source
 
-### Building Geth (command line client)
+### Building Gccm (command line client)
 
 Clone the repository to a directory of your choosing:
 
 ```shell
-git clone https://github.com/ethereum/go-ethereum
+git clone https://github.com/ccm-chain/ccmchain
 ```
 
-Building `geth` requires the Go compiler:
+Building `gccm` requires the Go compiler:
 
 ```shell
 brew install go
 ```
 
-Finally, build the `geth` program using the following command.
+Finally, build the `gccm` program using the following command.
 ```shell
-cd go-ethereum
-make geth
+cd ccmchain
+make gccm
 ```
 
 If you see some errors related to header files of Mac OS system library, install XCode Command Line Tools, and try again.
@@ -58,4 +52,4 @@ If you see some errors related to header files of Mac OS system library, install
 xcode-select --install
 ```
 
-You can now run `build/bin/geth` to start your node.
+You can now run `build/bin/gccm` to start your node.

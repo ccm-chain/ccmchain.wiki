@@ -1,14 +1,8 @@
-***
+Gccm has quite a nice logging system, capable of creating leveled log entries tagged with various parts of the system. This helps enormously during debugging to see exactly what the system is doing, what branches it's taking, etc. However, logs are not particularly useful when the system does work correctly, just not very optimally: one - or even a  handful - of logged events is not really statistically relevant, and tracing more in log files can quickly become unwieldy.
 
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
+The goal of the Gccm metrics system is that - similar to logs - we should be able to add arbitrary metric collection to any part of the code without requiring fancy constructs to analyze them (counter variables, public interfaces, crossing over the APIs, console hooks, etc). Instead, we should just "update" metrics whenever and wherever needed, and have them automatically collected, surfaced through the APIs, queryable and visualizable for analysis.
 
-***
-
-Geth has quite a nice logging system, capable of creating leveled log entries tagged with various parts of the system. This helps enormously during debugging to see exactly what the system is doing, what branches it's taking, etc. However, logs are not particularly useful when the system does work correctly, just not very optimally: one - or even a  handful - of logged events is not really statistically relevant, and tracing more in log files can quickly become unwieldy.
-
-The goal of the Geth metrics system is that - similar to logs - we should be able to add arbitrary metric collection to any part of the code without requiring fancy constructs to analyze them (counter variables, public interfaces, crossing over the APIs, console hooks, etc). Instead, we should just "update" metrics whenever and wherever needed, and have them automatically collected, surfaced through the APIs, queryable and visualizable for analysis.
-
-To that extent, Geth currently implement two types of metrics:
+To that extent, Gccm currently implement two types of metrics:
  * **Meters**: Analogous to physical meters (electricity, water, etc), they are capable of measuring the *amount* of "things" that pass through and at the *rate* at which they do that. A meter doesn't have a specific unit of measure (byte, block, malloc, etc), it just counts arbitrary *events*. At any point in time it can report:
    * *Total number of events* that passed through the meter
    * *Mean throughput rate* of the meter since startup (events / second)
@@ -23,14 +17,14 @@ To that extent, Geth currently implement two types of metrics:
 
 ## Creating and updating metrics
 
-Although the Geth metrics system is based on the [`go-metrics`](https://github.com/rcrowley/go-metrics) library, custom metric constructors are used that take into consideration the CLI flags to enable or disable metrics collection and reporting:
+Although the Gccm metrics system is based on the [`go-metrics`](https://github.com/rcrowley/go-metrics) library, custom metric constructors are used that take into consideration the CLI flags to enable or disable metrics collection and reporting:
 
 ```go
 meter := metrics.NewMeter("system/memory/allocs")
 timer := metrics.NewTimer("chain/inserts")
 ```
 
-The name can be any arbitrary string, however since Geth assumes it to be some meaningful sub-system hierarchy, please name accordingly. Metrics can then be updated equally simply:
+The name can be any arbitrary string, however since Gccm assumes it to be some meaningful sub-system hierarchy, please name accordingly. Metrics can then be updated equally simply:
 
 ```go
 meter.Mark(n) // Record the occurrence of `n` events
@@ -40,11 +34,11 @@ timer.UpdateSince(time) // Record an event that started at `time`
 timer.Time(function)    // Measure and record the execution of `function`
 ```
 
-Note, metrics collection is disabled by default in order not to incur reporting overhead for the average user. To enable it please specify the `--metrics` flag to geth.
+Note, metrics collection is disabled by default in order not to incur reporting overhead for the average user. To enable it please specify the `--metrics` flag to gccm.
 
 ## Querying metrics
 
-Geth automatically exposes all collected metrics in the `debug` RPC API, through the `metrics` method, hence these can be queried simply from the console in:
+Gccm automatically exposes all collected metrics in the `debug` RPC API, through the `metrics` method, hence these can be queried simply from the console in:
 
 ```javascript
 > debug.metrics().p2p.InboundTraffic
@@ -87,14 +81,14 @@ By default, the reported metrics are scaled and formatted in a user friendly way
 
 ## Monitoring metrics
 
-Although inspecting metrics via the console is very useful to gain an insight into the internal state of Geth, it falls short of visualizing how these metrics evolve over time, possibly under different circumstances and events. To overcome this limitation, Geth introduces a monitoring tool (`geth monitor`) that periodically queries a node for the requested metrics and plots them on a terminal based UI.
+Although inspecting metrics via the console is very useful to gain an insight into the internal state of Gccm, it falls short of visualizing how these metrics evolve over time, possibly under different circumstances and events. To overcome this limitation, Gccm introduces a monitoring tool (`gccm monitor`) that periodically queries a node for the requested metrics and plots them on a terminal based UI.
 
 ![Monitoring tool](http://i.imgur.com/Nug0sPG.png)
 
 Monitoring can be started via:
 
 ```
-geth monitor [--attach=api-endpoint] metric1 metric2 ... metricN
+gccm monitor [--attach=api-endpoint] metric1 metric2 ... metricN
 ```
 
 Where a metric may be:
@@ -106,11 +100,11 @@ Not yet supported but planned:
  * Wildcard pattern (e.g. `system/memory/*/AvgRate01Min`)
  * Exclusion pattern (e.g. `system/memory/allocs/!AvgRate01Min`)
 
-By default `geth monitor` uses 5 chart rows. This makes comparative charts easy as meters have 5 components, and timers 10 (out of which 5 are throughput and 5 percentiles). For custom layout you can override with `--rows`.
+By default `gccm monitor` uses 5 chart rows. This makes comparative charts easy as meters have 5 components, and timers 10 (out of which 5 are throughput and 5 percentiles). For custom layout you can override with `--rows`.
 
 ## Available metrics
 
-Metrics are a debugging tool, with every developer being free to add, remove or modify them as seen fit. As they can change between commits, the exactly available ones can be queried via `geth monitor` or via `debug.metrics(false)` in the console. A few however may warrant longevity, so feel free to add to the below list if you feel it's worth a more general audience:
+Metrics are a debugging tool, with every developer being free to add, remove or modify them as seen fit. As they can change between commits, the exactly available ones can be queried via `gccm monitor` or via `debug.metrics(false)` in the console. A few however may warrant longevity, so feel free to add to the below list if you feel it's worth a more general audience:
 
  * system/memory/
    * allocs: number of memory allocations made

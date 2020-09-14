@@ -1,20 +1,14 @@
-***
+There are two different types of transactions in Ccmchain: plain value transfers and contract executions. A plain value transfer just moves Ether from one account to another and as such is uninteresting from this guide's perspective. If however the recipient of a transaction is a contract account with associated EVM (Ethereum Virtual Machine) bytecode – beside transferring any Ether – the code will also be executed as part of the transaction.
 
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
-There are two different types of transactions in Ethereum: plain value transfers and contract executions. A plain value transfer just moves Ether from one account to another and as such is uninteresting from this guide's perspective. If however the recipient of a transaction is a contract account with associated EVM (Ethereum Virtual Machine) bytecode – beside transferring any Ether – the code will also be executed as part of the transaction.
-
-Having code associated with Ethereum accounts permits transactions to do arbitrarilly complex data storage and enables them to act on the previously stored data by further transacting internally with outside accounts and contracts. This creates an intertwined ecosystem of contracts, where a single transaction can interact with tens or hunderds of accounts.
+Having code associated with Ccmchain accounts permits transactions to do arbitrarilly complex data storage and enables them to act on the previously stored data by further transacting internally with outside accounts and contracts. This creates an intertwined ecosystem of contracts, where a single transaction can interact with tens or hunderds of accounts.
 
 The downside of contract execution is that it is very hard to say what a transaction actually did. A transaction receipt does contain a status code to check whether execution succeeded or not, but there's no way to see what data was modified, nor what external contracts where invoked. In order to introspect a transaction, we need to trace its execution.
 
 ## Tracing prerequisites
 
-In its simplest form, tracing a transaction entails requesting the Ethereum node to reexecute the desired transaction with varying degrees of data collection and have it return the aggregated summary for post processing. Reexecuting a transaction however has a few prerequisites to be met.
+In its simplest form, tracing a transaction entails requesting the Ccmchain node to reexecute the desired transaction with varying degrees of data collection and have it return the aggregated summary for post processing. Reexecuting a transaction however has a few prerequisites to be met.
 
-In order for an Ethereum node to reexecute a transaction, it needs to have available all historical state accessed by the transaction:
+In order for an Ccmchain node to reexecute a transaction, it needs to have available all historical state accessed by the transaction:
 
  * Balance, nonce, bytecode and storage of both the recipient as well as all internally invoked contracts.
  * Block metadata referenced during execution of both the outer as well as all internally created transactions.
@@ -31,7 +25,7 @@ Depending on your node's mode of synchronization and pruning, different configur
 
 ## Basic traces
 
-The simplest type of transaction trace that `go-ethereum` can generate are raw EVM opcode traces. For every VM instruction the transaction executes, a structured log entry is emitted, containing all contextual metadata deemed useful. This includes the *program counter*, *opcode name*, *opcode cost*, *remaining gas*, *execution depth* and any *occurred error*. The structured logs can optionally also contain the content of the *execution stack*, *execution memory* and *contract storage*.
+The simplest type of transaction trace that `ccmchain` can generate are raw EVM opcode traces. For every VM instruction the transaction executes, a structured log entry is emitted, containing all contextual metadata deemed useful. This includes the *program counter*, *opcode name*, *opcode cost*, *remaining gas*, *execution depth* and any *occurred error*. The structured logs can optionally also contain the content of the *execution stack*, *execution memory* and *contract storage*.
 
 An example log entry for a single opcode looks like:
 
@@ -71,9 +65,9 @@ The entire output of an raw EVM opcode trace is a JSON object having a few metad
 
 ### Generating basic traces
 
-To generate a raw EVM opcode trace, `go-ethereum` provides a few [RPC API endpoints](https://github.com/ethereum/go-ethereum/wiki/Management-APIs), out of which the most commonly used is [`debug_traceTransaction`](https://github.com/ethereum/go-ethereum/wiki/Management-APIs#debug_tracetransaction). 
+To generate a raw EVM opcode trace, `ccmchain` provides a few [RPC API endpoints](https://github.com/ccm-chain/ccmchain/wiki/Management-APIs), out of which the most commonly used is [`debug_traceTransaction`](https://github.com/ccm-chain/ccmchain/wiki/Management-APIs#debug_tracetransaction). 
 
-In its simplest form, `traceTransaction` accepts a transaction hash as its sole argument, traces the transaction, aggregates all the generated data and returns it as a **large** JSON object. A sample invocation from the Geth console would be:
+In its simplest form, `traceTransaction` accepts a transaction hash as its sole argument, traces the transaction, aggregates all the generated data and returns it as a **large** JSON object. A sample invocation from the Gccm console would be:
 
 ```js
 debug.traceTransaction("0xfc9359e49278b7ba99f59edac0e3de49956e46e530a53c15aa71226b7aa92c6f")
@@ -99,7 +93,7 @@ By default the raw opcode tracer emits all relevant events that occur within the
 }
 ```
 
-Running the previous tracer invocation from the Geth console with the data fields disabled:
+Running the previous tracer invocation from the Gccm console with the data fields disabled:
 
 ```js
 debug.traceTransaction("0xfc9359e49278b7ba99f59edac0e3de49956e46e530a53c15aa71226b7aa92c6f", {disableStack: true, disableMemory: true, disableStorage: true})
@@ -117,11 +111,11 @@ Running the above operation on the Rinkeby network will result in this significa
 
 Although the raw opcode traces we've generated above have their use, this basic way of tracing is problematic in the real world. Having an individual log entry for every single opcode is too low level for most use cases, and will require developers to create additional tools to post-process the traces. Additionally, a full opcode trace can easily go into the hundreds of megabytes, making them very resource intensive to get out of the node and process externally.
 
-To avoid all of the previously mentioned issues, `go-ethereum` supports running custom JavaScript tracers *within* the Ethereum node, which have full access to the EVM stack, memory and contract storage. This permits developers to only gather the data they need, and do any processing **at** the data. Please see the next section for our *custom in-node tracers*.
+To avoid all of the previously mentioned issues, `ccmchain` supports running custom JavaScript tracers *within* the Ccmchain node, which have full access to the EVM stack, memory and contract storage. This permits developers to only gather the data they need, and do any processing **at** the data. Please see the next section for our *custom in-node tracers*.
 
 ### Pruning
 
-Geth by default does in-memory pruning of state, discarding state entries that it deems is no longer necessary to maintain. This is configured via the `--gcmode` option. Often, people run into the error that state is not available. 
+Gccm by default does in-memory pruning of state, discarding state entries that it deems is no longer necessary to maintain. This is configured via the `--gcmode` option. Often, people run into the error that state is not available. 
 
 Say you want to do a trace on block `B`. Now there are a couple of cases:
 
@@ -132,7 +126,7 @@ Say you want to do a trace on block `B`. Now there are a couple of cases:
 
 Here's what happens in each respective case:
 
-1. Geth will regenerate the desired state by replaying blocks from the closest point in time before `B` where it has full state. This defaults to [`128`](https://github.com/ethereum/go-ethereum/blob/master/eth/api_tracer.go#L52) blocks max, but you can specify more in the actual call `... "reexec":1000 .. }` to the tracer. 
+1. Gccm will regenerate the desired state by replaying blocks from the closest point in time before `B` where it has full state. This defaults to [`128`](https://github.com/ccm-chain/ccmchain/blob/master/protocol/api_tracer.go#L52) blocks max, but you can specify more in the actual call `... "reexec":1000 .. }` to the tracer. 
 2. Sorry, can't be done without replaying from genesis.   
 3. Same as 1)
 4. Does not need to replay anything, can immediately load up the state and serve the request. 

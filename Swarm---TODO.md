@@ -1,9 +1,3 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 # Sprint plan
 
 # scope
@@ -34,7 +28,7 @@
 
 ## APIs
 - DAPP API - js integration (Fabian, Alex)
-- mist dapp storage scheme, url->hash mapping (Fabian, Alex) https://github.com/ethereum/go-ethereum/wiki/URL-Scheme
+- mist dapp storage scheme, url->hash mapping (Fabian, Alex) https://github.com/ccm-chain/ccmchain/wiki/URL-Scheme
 
 # Discuss alternatives 
 

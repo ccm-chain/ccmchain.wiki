@@ -1,16 +1,10 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 # Direction of development until the end of 2018
 
-- Clef: move account management out of geth to clef
+- Clef: move account management out of gccm to clef
 - Constantinople - Tools for testing
 - Automate cross-client testing
 - Progpow (ASIC-resistent PoW algorithm)
-- Ethereum Node Report
+- Ccmchain Node Report
 - Topic discovery
 - Build an end-to-end test system
 - Simple API for LES-protocol

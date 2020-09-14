@@ -1,9 +1,3 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 # Channels and streams
 
 a *swarm chain* is an ordered list of content that are linked as a forkless chain.
@@ -50,7 +44,7 @@ every named host defines a timeline,
 { "entries":
   [
     {
-      "host": "fefe.eth",
+      "host": "fefe.ccm",
       "number": 9067,
       "previous": "ffca34987",
       "next": "aefbc4569ab",
@@ -64,17 +58,17 @@ every named host defines a timeline,
 
 # Name resolution 
 
-The host part in a bzz webaddress should be resolved with our version of DNS, ie. using both `NameReg` (name registration contract on ethereum) and a simple mutable storage in swarm. 
+The host part in a bzz webaddress should be resolved with our version of DNS, ie. using both `NameReg` (name registration contract on ccmchain) and a simple mutable storage in swarm. 
 
 ## signed version store
-The point of channels (https://github.com/ethereum/go-ethereum/wiki/Swarm---Channels
+The point of channels (https://github.com/ccm-chain/ccmchain/wiki/Swarm---Channels
 ) is to have a total order over a set of manifests.
 
 The typical usecase is that it should be enough to know the name of a site or document to always see the latest version of a software or get the current episode of your favourite series or the consensus state of a blockchain. It should also be possible to deterministically derive the key to future content...
 
 One possibility is to modify the  NameReg entry in the blockchain to point to a swarm hash. Recording each change on the blockchain results in an implicit live channel linking. This scheme is simple inasmuch as it puts authentication completely on the chain. However, it is expensive and not viable given the number of publishers and typical rate of update.
 
-Alternatively, swarm provides the protocol for associating a channel and a position with a swarm hash. The versioning can be authenticated since a message containing host name, sequence position index and swarm hash is signed by the public key registered in ethereum NameReg for the host.
+Alternatively, swarm provides the protocol for associating a channel and a position with a swarm hash. The versioning can be authenticated since a message containing host name, sequence position index and swarm hash is signed by the public key registered in ccmchain NameReg for the host.
 
 Publishers, fans or paid bookkeepers track updates of a channel and wrap accumulated messages into a tracker manifest. 
 Most probably publishers would broadcast updates of a channel manifest in the first place.
@@ -101,16 +95,16 @@ Store request for a signed version is the same as for a hash:
 ## Format
 It is up to debate how we distinguish names to be resolved. 
 
-An early idea was to use a top level domain, such as `.eth` (<source> == `<host>.eth`)
+An early idea was to use a top level domain, such as `.ccm` (<source> == `<host>.ccm`)
 this might limit the possibilities
 
-Another idea was to have it as or part of the protocol: `eth://my-website.home` or `eth+bzz://my-website.home`. This are semantically incorrect, however. 
+Another idea was to have it as or part of the protocol: `ccm://my-website.home` or `ccm+bzz://my-website.home`. This are semantically incorrect, however. 
 
-Third, put an _eth_ inside the host somehow.
+Third, put an _ccm_ inside the host somehow.
 
-Ad-hoc constructs like `bzz://eth:my-website.home` will be rejected by host pattern matchers.
+Ad-hoc constructs like `bzz://ccm:my-website.home` will be rejected by host pattern matchers.
 
-Abusing subdomains `bzz://eth.my-website.home` would cause ambiguity and potential collision.
+Abusing subdomains `bzz://ccm.my-website.home` would cause ambiguity and potential collision.
 Abusing auth  `user:pass@my-website.home` would disable basic auth.
 
 A suggestion that most aligns with the *signed versioning* and very simple is that we look up everything that is not a 32 byte hash format for a public key. The version of the site is looked up using the port part of the host. A specific version is given after the `:`. 
@@ -159,10 +153,10 @@ resolves the following way:
 
 ### example 4
 ```
-  bzz://stable.ethereum.org:8.1/download/go/mac-os
+  bzz://stable.ccmchain.org:8.1/download/go/mac-os
 ```
-- _stable.ethereum.org_ is looked up in NameReg to yield public key _P_
-- stable.ethereum.org:s4:e10 is looked up in the immutable store to yield a message `[stable.ethereum.org,s4:e10,3,45fbf6ae6aaaafedcbcb467ccc]`
+- _stable.ccmchain.org_ is looked up in NameReg to yield public key _P_
+- stable.ccmchain.org:s4:e10 is looked up in the immutable store to yield a message `[stable.ccmchain.org,s4:e10,3,45fbf6ae6aaaafedcbcb467ccc]`
 -  `45fbf6ae6aaaafedcbcb467ccc` is looked up in swarm to yield the manifest 
 - manifest entry for path `video` results in the actual document's root key
 

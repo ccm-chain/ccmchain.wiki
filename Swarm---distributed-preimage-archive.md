@@ -1,9 +1,3 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 # Resources
 
 ## Swarm, the name
@@ -13,22 +7,21 @@
 - http://www.amazon.co.uk/Swarmwise-Tactical-Manual-Changing-World/dp/1463533152/
 
 ## Docs & specs
-- TODO: https://github.com/ethereum/go-ethereum/wiki/Swarm---TODO
+- TODO: https://github.com/ccm-chain/ccmchain/wiki/Swarm---TODO
 - Dani & Viktor on public wiki: https://github.com/ethereum/wiki/wiki/Distributed-Preimage-Archive
 - Dani on swarm hash: https://github.com/ethereum/wiki/wiki/Swarm-Hash
 - Dani on incentive system: https://github.com/ethersphere/swarm/blob/master/doc/incentives.md 
-- The swarm smart contract: https://github.com/ethereum/go-ethereum/wiki/Swarm-Contract
+- The swarm smart contract: https://github.com/ccm-chain/ccmchain/wiki/Swarm-Contract
 - gav on url-hint https://github.com/ethereum/wiki/wiki/URL-Hint-Protocol
-- Gav on public wiki: https://github.com/ethereum/cpp-ethereum/wiki/Swarm
 - network (DEVp2p)
-  - https://github.com/ethereum/go-ethereum/wiki/Peer-to-Peer
-  - Ethereum node discovery protocol on UDP: https://github.com/ethereum/go-ethereum/wiki/RLPx-----Node-Discovery-Protocol
+  - https://github.com/ccm-chain/ccmchain/wiki/Peer-to-Peer
+  - Ccmchain node discovery protocol on UDP: https://github.com/ccm-chain/ccmchain/wiki/RLPx-----Node-Discovery-Protocol
   - on kademlia: https://github.com/ethereum/wiki/wiki/Cademlia-Peer-Selection
-  - Multi-protocol peer selection https://github.com/ethereum/go-ethereum/wiki/Multi-protocol-peer-selection
+  - Multi-protocol peer selection https://github.com/ccm-chain/ccmchain/wiki/Multi-protocol-peer-selection
 
 ## Talks
 - https://twitter.com/ethereumproject/status/538030376858693633
-- Dr. Daniel Nagy: Ethereum ÐΞVcon-0: Keeping the Public Record Safe and Accessible - https://www.youtube.com/watch?v=QzYZQ03ON2o&list=PLJqWcTqh_zKEjpSej3ddtDOKPRGl_7MhS&index=7&spfreload=10
+- Dr. Daniel Nagy: Ccmchain ÐΞVcon-0: Keeping the Public Record Safe and Accessible - https://www.youtube.com/watch?v=QzYZQ03ON2o&list=PLJqWcTqh_zKEjpSej3ddtDOKPRGl_7MhS&index=7&spfreload=10
 
 ## Forum
 - empty as of 01/2015: https://forum.ethereum.org/categories/swarm
@@ -40,7 +33,7 @@
 - https://www.maidsafe.org/t/ethereums-swarm-p2p-storage-and-whisper-p2p-messaging/1528
 - Vitalik's blogpost of 08/2014 - https://blog.ethereum.org/2014/08/16/secret-sharing-erasure-coding-guide-aspiring-dropbox-decentralizer/
 - Vitalik: 'Swarm is out-of-scope': https://www.reddit.com/r/ethereum/comments/2phvml/constructive_criticism_of_ethereum_project_not/cmwtfqq
-- Vitalik on eth components, swarm at 4:00 http://www.naation.com/2015/02/02/ethereum-explained-with-vitalik-buterin-inventor-and-leader-of-the-ethereum-project/5764/
+- Vitalik on ccm components, swarm at 4:00 http://www.naation.com/2015/02/02/ethereum-explained-with-vitalik-buterin-inventor-and-leader-of-the-ethereum-project/5764/
 - https://www.youtube.com/watch?v=zgkmQ-jQJHk&feature=youtu.be
 
 ## Media
@@ -51,12 +44,12 @@
 - https://forum.ethereum.org/discussion/comment/7593/#Comment_7593
 
 ## Code 
-- bzz PR: https://github.com/ethereum/go-ethereum/pull/255, 
+- bzz PR: https://github.com/ccm-chain/ccmchain/pull/255, 
 - repo https://github.com/ethersphere/go-ethereum/tree/bzz/
-- ethereum p2p: https://github.com/ethereum/go-ethereum/p2p
-- peer selection, peer pool: https://github.com/ethereum/go-ethereum/pull/253 
+- ccmchain p2p: https://github.com/ccm-chain/ccmchain/p2p
+- peer selection, peer pool: https://github.com/ccm-chain/ccmchain/pull/253 
 - p2p cademlia branch (discontinued): https://github.com/ethersphere/go-ethereum/tree/kademlia
-- Felix's node discovery code: https://github.com/ethereum/go-ethereum/tree/develop/p2p/discover
+- Felix's node discovery code: https://github.com/ccm-chain/ccmchain/tree/develop/p2p/discover
 
 # Alternatives
 

@@ -1,25 +1,19 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 This page describes how to set up a local cluster of nodes, advise how to make it private, and how to hook up your nodes on the eth-netstat network monitoring app. 
-A fully controlled ethereum network is useful as a backend for network integration testing (core developers working on issues related to networking/blockchain synching/message propagation, etc or DAPP developers testing multi-block and multi-user scenarios).
+A fully controlled ccmchain network is useful as a backend for network integration testing (core developers working on issues related to networking/blockchain synching/message propagation, etc or DAPP developers testing multi-block and multi-user scenarios).
 
-We assume you are able to build `geth` following the [build instructions](https://github.com/ethereum/go-ethereum/wiki/Building-Ethereum)
+We assume you are able to build `gccm` following the [build instructions](https://github.com/ccm-chain/ccmchain/wiki/Building-Ccmchain)
 
 ## Setting up multiple nodes
 
-In order to run multiple ethereum nodes locally, you have to make sure:
+In order to run multiple ccmchain nodes locally, you have to make sure:
 - each instance has a separate data directory (`--datadir`)
-- each instance runs on a different port (both eth and rpc) (`--port and --rpcport`)
+- each instance runs on a different port (both ccm and rpc) (`--port and --rpcport`)
 - in case of a cluster the instances must know about each other
 - the ipc endpoint is unique or the ipc interface is disabled (`--ipcpath or --ipcdisable`)
 
 You start the first node (let's make port explicit and disable ipc interface)
 ```bash
-geth --datadir="/tmp/eth/60/01" -verbosity 6 --ipcdisable --port 30301 --rpcport 8101 console 2>> /tmp/eth/60/01.log
+gccm --datadir="/tmp/ccm/60/01" -verbosity 6 --ipcdisable --port 30301 --rpcport 8101 console 2>> /tmp/ccm/60/01.log
 ```
 
 We started the node with the console, so that we can grab the enode url for instance:
@@ -42,12 +36,12 @@ If your peers are not on the local network, you need to know your external IP ad
 Now you can launch a second node with:
 
 ```bash
-geth --datadir="/tmp/eth/60/02" --verbosity 6 --ipcdisable --port 30302 --rpcport 8102 console 2>> /tmp/eth/60/02.log 
+gccm --datadir="/tmp/ccm/60/02" --verbosity 6 --ipcdisable --port 30302 --rpcport 8102 console 2>> /tmp/ccm/60/02.log 
 ```
 
 If you want to connect this instance to the previously started node you can add it as a peer from the console with `admin.addPeer(enodeUrlOfFirstInstance)`.
 
-You can test the connection  by typing in geth console:
+You can test the connection  by typing in gccm console:
 
 ```javascript
 > net.listening
@@ -61,7 +55,7 @@ true
 ## Local cluster
 
 As an extention of the above, you can spawn a local cluster of nodes easily. It can also be scripted including account creation which is needed for mining. 
-See [`gethcluster.sh`](https://github.com/ethersphere/eth-utils) script, and the README there for usage and examples.
+See [`gccmcluster.sh`](https://github.com/ethersphere/eth-utils) script, and the README there for usage and examples.
 
 ## Private network 
 
@@ -69,7 +63,7 @@ See [[the Private Network Page|Private network]] for more information.
 
 ### Setup bootnode
 
-The first time a node connects to the network it uses one of the predefined [bootnodes](https://github.com/ethereum/go-ethereum/blob/master/params/bootnodes.go). Through these bootnodes a node can join the network and find other nodes. In the case of a private cluster these predefined bootnodes are not of much use. Therefore go-ethereum offers a bootnode implementation that can be configured and run in your private network.
+The first time a node connects to the network it uses one of the predefined [bootnodes](https://github.com/ccm-chain/ccmchain/blob/master/params/bootnodes.go). Through these bootnodes a node can join the network and find other nodes. In the case of a private cluster these predefined bootnodes are not of much use. Therefore ccmchain offers a bootnode implementation that can be configured and run in your private network.
 
 It can be run through the command.
 ```
@@ -77,7 +71,7 @@ It can be run through the command.
 Fatal: Use -nodekey or -nodekeyhex to specify a private key
 ``` 
 
-As can be seen the bootnode asks for a key. Each ethereum node, including a bootnode is identified by an enode identifier. These identifiers are derived from a key. Therefore you will need to give the bootnode such key. Since we currently don't have one we can instruct the bootnode to generate a key (and store it in a file) before it starts.
+As can be seen the bootnode asks for a key. Each ccmchain node, including a bootnode is identified by an enode identifier. These identifiers are derived from a key. Therefore you will need to give the bootnode such key. Since we currently don't have one we can instruct the bootnode to generate a key (and store it in a file) before it starts.
 
 ```
 > bootnode -genkey bootnode.key
@@ -92,10 +86,10 @@ The stored key can be seen with:
 dc90f8f7324f1cc7ba52c4077721c939f98a628ed17e51266d01c9cd0294033a
 ```
 
-To instruct geth nodes to use our own bootnode(s) use the `--bootnodes` flag. This is a comma separated list of bootnode enode identifiers.
+To instruct gccm nodes to use our own bootnode(s) use the `--bootnodes` flag. This is a comma separated list of bootnode enode identifiers.
 
 ```
-geth --bootnodes "enode://890b6b5367ef6072455fedbd7a24ebac239d442b18c5ab9d26f58a349dad35ee5783a0dd543e4f454fed22db9772efe28a3ed6f21e75674ef6203e47803da682@[::]:30301"
+gccm --bootnodes "enode://890b6b5367ef6072455fedbd7a24ebac239d442b18c5ab9d26f58a349dad35ee5783a0dd543e4f454fed22db9772efe28a3ed6f21e75674ef6203e47803da682@[::]:30301"
 ```
 (what [::] means is explained previously)
 
@@ -116,7 +110,7 @@ I0216 10:01:40.094089 p2p/discover/udp.go:227] Listening, enode://890b6b5367ef60
 
 ## Monitoring your nodes
 
-[This page](https://github.com/ethereum/wiki/wiki/Network-Status) describes how to use the [The Ethereum (centralised) network status monitor (known sometimes as "eth-netstats")](http://stats.ethdev.com) to monitor your nodes.
+[This page](https://github.com/ethereum/wiki/wiki/Network-Status) describes how to use the [The Ccmchain (centralised) network status monitor (known sometimes as "eth-netstats")](http://stats.ethdev.com) to monitor your nodes.
 
-[This page](https://github.com/ethereum/go-ethereum/wiki/Setting-up-monitoring-on-local-cluster) or [this README](https://github.com/ethersphere/eth-utils) 
+[This page](https://github.com/ccm-chain/ccmchain/wiki/Setting-up-monitoring-on-local-cluster) or [this README](https://github.com/ethersphere/eth-utils) 
 describes how you set up your own monitoring service for a (private or public) local cluster.

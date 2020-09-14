@@ -1,9 +1,3 @@
-***
-
-**The current best source of documentation for Geth is [geth.ethereum.org/docs](https://geth.ethereum.org/docs/). This Wiki is not actively maintained, serves as an archive only, and we will soon remove it.**
-
-***
-
 # URLs in DAPP browsers 
 
 URLs should contain all allowable urls in browsers and _all_ `http(s)` urls that resolve in a usual browser must resolve the same way. 
@@ -14,7 +8,7 @@ All urls not conforming to the existing urls scheme must still resemble the curr
 <protocol>://<source>/<path>
 ```
 
-Irrespective of the main protocol, `<source>` should be resolved with our version of DNS (`NameReg` (ename registration contract on ethereum) and/or via swarm signed version stream. 
+Irrespective of the main protocol, `<source>` should be resolved with our version of DNS (`NameReg` (ename registration contract on ccmchain) and/or via swarm signed version stream. 
 
 In the special case of the bzz protocol, `<source>` must resolve to a Swarm hash of the content (in other words, the root key of the content). This content is assumed to be of mime type `application/bzz-sitemap+json` the only mime-type directly handled by Swarm. 
 
@@ -26,7 +20,7 @@ Their mime type is `application/bzz-sitemap+json`
 Manifest has the following attributes:
 
 - `entries`: an array of route configurations
-- `host`: eth host name registered (or to register) with NameReg
+- `host`: ccm host name registered (or to register) with NameReg
 - `number`: position index (increasing integers) of manifest within channel, 
 - `auth`: devp2p cryptohandshake public key(s), signed number 
 - `first`: root key of initial state of the stream 
@@ -40,7 +34,7 @@ A route descriptor manifest entry json object has the following attributes:
 - `contentType`: mime type of the content (_optional, `application/bzz-server` by default_)
 - `status`: optional http status code to pass back to the server (_optional, 200 by default_)
 - `cache`: cache entry, etag? and other header options (_optional_)
-- `www`: alternative old web address that the route replicates: e.g., `http://eth:bzz@google.com` (_optional_)
+- `www`: alternative old web address that the route replicates: e.g., `http://ccm:bzz@google.com` (_optional_)
 
 If `path` is an empty string or is missing, the path matches the _document-root_ of the DAPP.
 If `contentType` is empty or missing, manifest if assumed by default.
@@ -136,7 +130,7 @@ Manifest route entries specify metadata: http header values, etag, redirects, li
 
 In a typical scenario, the developer has a website within a working copy directory on their dev environment and they want to create a decentralised version of their site.
 
-They then register the host domain with ethereum NameReg or swarm signed version stream, upload all desired static assets to swarm, and produce a site manifest.
+They then register the host domain with ccmchain NameReg or swarm signed version stream, upload all desired static assets to swarm, and produce a site manifest.
 
 In order to facilitate the creation of the manifest file for existing web projects,  a native API and a command line utility are provided to automatically generate manifest files from a directory.
 
@@ -152,7 +146,7 @@ The archiver can be called multiple times scanning multiple directories.
 runtime parameters:
 - `path`: path to directory relative routes in the template matched against directory paths under `path` (_optional_, '.' by default).
 - `not-found`: errorchange to be used when asset is not found: for 404, (_optional_, `index.html`)
-- `register-names` use eth NameReg to register public key and this version is pushed to swarm mutable store (_optional_, _false_)
+- `register-names` use ccm NameReg to register public key and this version is pushed to swarm mutable store (_optional_, _false_)
 - `without-scan` only consider paths given in template (_optional_, by default _false_: in template, scan directory and add/merge all readable content to manifest)
 - `without-upload`: files are not uploaded, only hashes are calculated and manifest is created (_optional_, _false_, upload every asset to swarm)
 
@@ -179,7 +173,7 @@ if `register-names` is set all named nodes.
 
 namereg resolution:
 
-`contentOf('eth/wallet') -> 324234kj23h4kj2h3kj423kj4h23`
+`contentOf('ccm/wallet') -> 324234kj23h4kj2h3kj423kj4h23`
 
 This name reg has also a `urlOf` where it can find the file (e.g. from a raw pastebin)
 
@@ -199,7 +193,7 @@ And both are resolved through the same manifest scheme
 ## Server config examples:
 
 URL: bzz://dsf32f3cdsfsd/somefolder/other
-Same as: eth://myname.reggae/somefolder/other
+Same as: ccm://myname.reggae/somefolder/other
 
 We should also map folder with and without "/" so that the path lookup for path: "/something/myfolder" is the same as "/something/myfolder/"
 
